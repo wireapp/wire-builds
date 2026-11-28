@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-zulu.6156",
+  "version": "1.0.0-zulu.6157",
   "helmCharts": {
     "wire-server": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server",
@@ -245,11 +245,11 @@
     },
     "account-pages": {
       "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
-      "version": "0.11.0-pre.3",
+      "version": "2.11.3-alpha.1",
       "meta": {
-        "appVersion": "2.10.0-v0.34.10-579078e",
-        "commitURL": "https://github.com/wireapp/wire-account/commit/579078efd0b8f03db5f3f0e16c696e76fe80521c",
-        "commit": "579078efd0b8f03db5f3f0e16c696e76fe80521c"
+        "appVersion": "2.11.3-alpha.1",
+        "commitURL": "https://github.com/wireapp/wire-account/commit/0e0644f9887e1987ee082175aa64ed46902b77f5",
+        "commit": "0e0644f9887e1987ee082175aa64ed46902b77f5"
       }
     },
     "ldap-scim-bridge": {
