@@ -29,6 +29,13 @@
         "digest": "sha256:028b3ab62f03082ee51048371fdd1d69fc91d3d36d6c9e42934c05afe6f96778"
       }
     },
+    "redis-ephemeral": {
+      "repo": "oci://quay.io/wire/charts/stable/redis-ephemeral",
+      "version": "5.39.0",
+      "meta": {
+        "digest": "sha256:b74be0ec07e35b249e91fb4f9af5e61370944b2d7a3996caaeadd23e820886a3"
+      }
+    },
     "sftd": {
       "repo": "oci://quay.io/wire/charts/stable/sftd",
       "version": "5.2.0",
@@ -38,9 +45,9 @@
     },
     "team-settings": {
       "repo": "oci://quay.io/wire/charts/dev/team-settings",
-      "version": "4.24.4-alpha.6",
+      "version": "4.24.4-alpha.7",
       "meta": {
-        "digest": "sha256:c53b35e538c0c181ee85b895f0d69b3a243ed485d40dec50bc45b2c16847b82b"
+        "digest": "sha256:7fb31c2e15aae47140e182d2bf2a159584c7b44593c65ad54623d39f7fb082c5"
       }
     },
     "webapp": {
