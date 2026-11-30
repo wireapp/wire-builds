@@ -21,10 +21,17 @@ on:
         default: false
 
 env:
-  # Static mapping from "{branch}-{version}" to target wire-builds branch
+  # Static mapping from "{origin}:{branch}-{version}" to target settings.
   BUNDLE_BRANCH_MAP: |
     {
-      "gov-2026.12.0": "2026-q4-from-rm"
+      "prod:gov-2026.12.0": {
+        "branch": "2026-q4-from-rm",
+        "required_charts": "bund"
+      },
+      "prod:enterprise-2026.11.0": {
+        "branch": "release-manager/enterprise-2026.11.0",
+        "required_charts": "none"
+      }
     }
 
 jobs:
@@ -50,9 +57,8 @@ jobs:
           BRANCH=$(jq -r '.branch' /tmp/bundle.json)
           VERSION=$(jq -r '.version' /tmp/bundle.json)
           NAME=$(jq -r '.name' /tmp/bundle.json)
-          LOOKUP_KEY="${BRANCH}-${VERSION}"
-
           ORIGIN="${RM_ORIGIN:-prod}"
+          LOOKUP_KEY="${ORIGIN}:${BRANCH}-${VERSION}"
 
           echo "origin=${ORIGIN}" >> "$GITHUB_OUTPUT"
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
@@ -82,14 +88,17 @@ jobs:
             exit 0
           fi
 
-          TARGET_BRANCH=$(echo '${{ env.BUNDLE_BRANCH_MAP }}' | jq -r --arg key "$LOOKUP_KEY" '.[$key] // empty')
+          MAPPING=$(echo '${{ env.BUNDLE_BRANCH_MAP }}' | jq -c --arg key "$LOOKUP_KEY" '.[$key] // empty')
 
-          if [ -z "$TARGET_BRANCH" ]; then
-            echo "No branch mapping found for key '${LOOKUP_KEY}', skipping"
+          if [ -z "$MAPPING" ]; then
+            echo "No bundle mapping found for key '${LOOKUP_KEY}', skipping"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
+            TARGET_BRANCH=$(echo "$MAPPING" | jq -r '.branch')
+            REQUIRED_CHARTS=$(echo "$MAPPING" | jq -r '.required_charts')
             echo "target_branch=${TARGET_BRANCH}" >> "$GITHUB_OUTPUT"
-            echo "Mapped '${LOOKUP_KEY}' -> branch '${TARGET_BRANCH}'"
+            echo "required_charts=${REQUIRED_CHARTS}" >> "$GITHUB_OUTPUT"
+            echo "Mapped '${LOOKUP_KEY}' -> branch '${TARGET_BRANCH}', required charts '${REQUIRED_CHARTS}'"
           fi
 
       - name: Checkout scripts
@@ -113,7 +122,7 @@ jobs:
           if [ -f target/extra_components.json ]; then
             EXTRA_ARGS="target/extra_components.json"
           fi
-          ./scripts/bin/build-from-bundle /tmp/bundle.json target/build.json $EXTRA_ARGS
+          ./scripts/bin/build-from-bundle /tmp/bundle.json target/build.json $EXTRA_ARGS --required-charts '${{ steps.target.outputs.required_charts }}'
 
       - name: Commit and push
         if: steps.target.outputs.skip != 'true' && inputs.dry_run != true
