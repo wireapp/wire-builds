@@ -3,9 +3,9 @@
   "helmCharts": {
     "account-pages": {
       "repo": "oci://quay.io/wire/charts/dev/account-pages",
-      "version": "2.11.3-alpha.1",
+      "version": "2.11.3-alpha.1.20261201073545.ga38a488",
       "meta": {
-        "digest": "sha256:ae4c6e2598c8ef4c53402c29340f970826e41c226b9e9c8f80aad12fadaa0692"
+        "digest": "sha256:c284feca4827c1d23ff51dae42a2db27fabc0a5f0febf066fce85a163568905e"
       }
     },
     "coturn": {
@@ -23,10 +23,10 @@
       }
     },
     "ldap-scim-bridge": {
-      "repo": "oci://quay.io/wire/charts/dev/ldap-scim-bridge",
-      "version": "7.0.0-rc.1",
+      "repo": "oci://quay.io/wire/charts/stable/ldap-scim-bridge",
+      "version": "7.0.0",
       "meta": {
-        "digest": "sha256:028b3ab62f03082ee51048371fdd1d69fc91d3d36d6c9e42934c05afe6f96778"
+        "digest": "sha256:bfdee809832d73aa56b655eb7ef1f01af023349ef97d8be820415a81a77d2119"
       }
     },
     "redis-ephemeral": {
@@ -48,6 +48,13 @@
       "version": "4.24.4",
       "meta": {
         "digest": "sha256:dad76c02f4d6c6c95371a8e25fb4e89807fc93f8ad53464a4763a2ff9fb7960d"
+      }
+    },
+    "webapp": {
+      "repo": "oci://quay.io/wire/charts/stable/webapp",
+      "version": "0.8.0-pre.4226",
+      "meta": {
+        "digest": "sha256:efe1046e8ed941dcb200558512b9c78d19b4ac7fb5f68ad90d00d55ea89486aa"
       }
     },
     "wire-drive": {
