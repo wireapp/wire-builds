@@ -2,10 +2,10 @@
   "version": "2026.11.0",
   "helmCharts": {
     "account-pages": {
-      "repo": "oci://quay.io/wire/charts/dev/account-pages",
-      "version": "2.11.3-alpha.1.20261201073545.ga38a488",
+      "repo": "oci://quay.io/wire/charts/stable/account-pages",
+      "version": "2.11.3",
       "meta": {
-        "digest": "sha256:c284feca4827c1d23ff51dae42a2db27fabc0a5f0febf066fce85a163568905e"
+        "digest": "sha256:8d417fee9058b1575eecdc5df548676ded029c00558221fac0e2d14da73f70c4"
       }
     },
     "coturn": {
