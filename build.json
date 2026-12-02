@@ -84,11 +84,11 @@
       }
     },
     "fake-aws-sqs": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts",
-      "version": "5.39.0",
+      "repo": "oci://quay.io/wire/charts/stable/fake-aws-sqs",
+      "version": "6.0.0",
       "meta": {
-        "commit": "95c7f766850e07e4d18460562b3d942fceb2cd47",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/95c7f766850e07e4d18460562b3d942fceb2cd47"
+        "commit": "0644f0b08f599167535c1c0294a2bf389888abd4",
+        "commitURL": "https://github.com/wireapp/helm-charts/commit/0644f0b08f599167535c1c0294a2bf389888abd4"
       }
     },
     "aws-ingress": {
