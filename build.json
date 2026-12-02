@@ -163,11 +163,11 @@
       }
     },
     "k8ssandra-test-cluster": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
+      "repo": "oci://quay.io/wire/charts/dev/k8ssandra-test-cluster",
+      "version": "5.999.1-20261202143934.g81fbc40",
       "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
+        "commit": "81fbc402564127ddc2c7851c06848680fc8dd6cb",
+        "commitURL": "https://github.com/wireapp/helm-charts/commit/81fbc402564127ddc2c7851c06848680fc8dd6cb"
       }
     },
     "kibana": {
