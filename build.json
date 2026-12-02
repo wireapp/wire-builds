@@ -232,9 +232,10 @@
     },
     "redis-ephemeral": {
       "repo": "oci://quay.io/wire/charts/dev/redis-ephemeral",
-      "version": "5.39.1-alpha.2.20261202091116.ga285147",
+      "version": "5.999.1-20261202143934.g81fbc40",
       "meta": {
-        "digest": "sha256:c10f8a8957e3083b6f5f26b06949972dc1c2dee0b2d706bf387632b85a75b61f"
+        "commit": "81fbc402564127ddc2c7851c06848680fc8dd6cb",
+        "commitURL": "https://github.com/wireapp/helm-charts/commit/81fbc402564127ddc2c7851c06848680fc8dd6cb"
       }
     },
     "restund": {
