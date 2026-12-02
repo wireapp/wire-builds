@@ -2,10 +2,10 @@
   "version": "2026.12.0",
   "helmCharts": {
     "account-pages": {
-      "repo": "oci://quay.io/wire/charts/dev/account-pages",
-      "version": "2.11.3-20261127211512.gb8031d2",
+      "repo": "oci://quay.io/wire/charts/stable/account-pages",
+      "version": "2.11.4",
       "meta": {
-        "digest": "sha256:54fc71dda48db3129bd656b25f2483898b9504b36fb801c418a15f39f01d0b8d"
+        "digest": "sha256:d1d94a026699e7ccbaa6ac88441676a25cf7a6daaa4b6765c792b5d00f42c295"
       }
     },
     "coturn": {
@@ -31,9 +31,9 @@
     },
     "ldap-scim-bridge": {
       "repo": "oci://quay.io/wire/charts/stable/ldap-scim-bridge",
-      "version": "6.0.0",
+      "version": "7.0.0",
       "meta": {
-        "digest": "sha256:6f68d3627beef9d86d4d9fb94bd81ccab5c25078fa1462b4b6af8af96c72bd9a"
+        "digest": "sha256:bfdee809832d73aa56b655eb7ef1f01af023349ef97d8be820415a81a77d2119"
       }
     },
     "migrate-features": {
@@ -86,10 +86,10 @@
       }
     },
     "team-settings": {
-      "repo": "oci://quay.io/wire/charts/dev/team-settings",
-      "version": "4.24.4-alpha.6.20261120141311.gb1a8621",
+      "repo": "oci://quay.io/wire/charts/stable/team-settings",
+      "version": "4.24.4",
       "meta": {
-        "digest": "sha256:d06b1ab99b4f1c70831cadd22fd2b5ae36a0644b7a0d278f6c4e6389e5d369d9"
+        "digest": "sha256:dad76c02f4d6c6c95371a8e25fb4e89807fc93f8ad53464a4763a2ff9fb7960d"
       }
     },
     "webapp": {
