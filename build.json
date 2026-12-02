@@ -197,9 +197,10 @@
     },
     "nginx-ingress-services": {
       "repo": "oci://quay.io/wire/charts/dev/nginx-ingress-services",
-      "version": "5.39.1-alpha.2.20261202091116.ga285147",
+      "version": "5.999.1-20261202143934.g81fbc40",
       "meta": {
-        "digest": "sha256:d660ea31f2a142d82808008e93533a3f61c95fb6231cfa7c3bae7fd4b143012b"
+        "commit": "81fbc402564127ddc2c7851c06848680fc8dd6cb",
+        "commitURL": "https://github.com/wireapp/helm-charts/commit/81fbc402564127ddc2c7851c06848680fc8dd6cb"
       }
     },
     "postgresql": {
