@@ -197,8 +197,8 @@
       }
     },
     "nginx-ingress-services": {
-      "repo": "oci://quay.io/wire/charts/dev/nginx-ingress-services",
-      "version": "5.999.1-20261202154208.ge1f29bf",
+      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
+      "version": "6.0.0-alpha.1",
       "meta": {
         "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
         "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
