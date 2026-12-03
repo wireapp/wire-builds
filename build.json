@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-zulu.6207",
+  "version": "1.0.0-zulu.6208",
   "helmCharts": {
     "wire-server": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server",
@@ -10,11 +10,11 @@
     },
     "webapp": {
       "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
-      "version": "0.8.0-pre.4290",
+      "version": "0.8.0-pre.4291",
       "meta": {
-        "appVersion": "dev-v0.34.10-ec1c062",
-        "commitURL": "https://github.com/wireapp/wire-webapp/commit/ec1c0623ae16758733a07b7d7dbc76134e10be67",
-        "commit": "ec1c0623ae16758733a07b7d7dbc76134e10be67"
+        "appVersion": "dev-v0.34.10-95f7b52",
+        "commitURL": "https://github.com/wireapp/wire-webapp/commit/95f7b5277168542bfbaac6c7cd5a788a3f9502c7",
+        "commit": "95f7b5277168542bfbaac6c7cd5a788a3f9502c7"
       }
     },
     "team-settings": {
