@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-zulu.6244",
+  "version": "1.0.0-zulu.6245",
   "helmCharts": {
     "wire-server": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server",
@@ -28,11 +28,11 @@
     },
     "sftd": {
       "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-avs",
-      "version": "5.2.1-alpha.1",
+      "version": "5.2.1-alpha.2",
       "meta": {
-        "appVersion": "5.2.1-alpha.1",
-        "commitURL": "https://github.com/wireapp/wire-avs-service/commit/c4a327d5e562e2a45433324b9b8ca4bba5aa62e7",
-        "commit": "c4a327d5e562e2a45433324b9b8ca4bba5aa62e7"
+        "appVersion": "5.2.1-alpha.2",
+        "commitURL": "https://github.com/wireapp/wire-avs-service/commit/3d99fb1b8b83bb62488cbe987f71509eb3ded816",
+        "commit": "3d99fb1b8b83bb62488cbe987f71509eb3ded816"
       }
     },
     "aws-ingress": {
