@@ -1,5 +1,14 @@
 name: Update build from bundle
 
+# Every bundle is written to a branch derived from the bundle itself:
+#
+#   prod release manager    -> release-manager/{branch}-{version}
+#   staging release manager -> release-manager-staging/{branch}-{version}
+#
+# e.g. release-manager/enterprise-2026.11.0. A target branch that does not
+# exist yet is created from origin/dev. Bundles of the "gov" branch are
+# validated against the "bund" required chart profile, all others use "none".
+
 on:
   repository_dispatch:
     types: [update-build-from-bundle]
@@ -10,29 +19,30 @@ on:
         required: true
         type: string
       rm_origin:
-        description: "Pretend the bundle comes from this release manager (prod, staging, local)"
+        description: "Pretend the bundle comes from this release manager (prod, staging)"
         required: false
         type: string
         default: staging
       dry_run:
-        description: "Dry run: skip the origin check and do not commit/push"
+        description: "Dry run: do not create branches or commit/push"
         required: false
         type: boolean
         default: false
 
+# Serialize runs per target branch. While one run is in progress, only the
+# most recent queued bundle for the same branch is kept (older pending runs
+# are cancelled), which is fine since every bundle carries the full state.
+concurrency:
+  group: >-
+    ${{ github.workflow }}
+    ${{ github.event.client_payload.rm_origin || inputs.rm_origin || 'prod' }}
+    ${{ github.event.client_payload.bundle.branch || fromJSON(inputs.bundle || '{}').branch }}
+    ${{ github.event.client_payload.bundle.version || fromJSON(inputs.bundle || '{}').version }}
+    ${{ inputs.dry_run && 'dry-run' || 'live' }}
+  cancel-in-progress: false
+
 env:
-  # Static mapping from "{origin}:{branch}-{version}" to target settings.
-  BUNDLE_BRANCH_MAP: |
-    {
-      "prod:gov-2026.12.0": {
-        "branch": "2026-q4-from-rm",
-        "required_charts": "bund"
-      },
-      "prod:enterprise-2026.11.0": {
-        "branch": "release-manager/enterprise-2026.11.0",
-        "required_charts": "none"
-      }
-    }
+  BASE_BRANCH: dev
 
 jobs:
   update-build:
@@ -41,102 +51,119 @@ jobs:
       - name: Parse inputs
         id: inputs
         env:
+          BUNDLE_JSON: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload.bundle) || inputs.bundle }}
           # Which release manager sent the bundle (prod, staging, local).
-          # Absent (older senders, manual runs) means prod.
+          # Absent (older senders) means prod.
           RM_ORIGIN: ${{ github.event.client_payload.rm_origin || inputs.rm_origin }}
         run: |
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            BUNDLE='${{ toJSON(github.event.client_payload.bundle) }}'
-          else
-            BUNDLE='${{ inputs.bundle }}'
-          fi
+          printf '%s' "$BUNDLE_JSON" > "$RUNNER_TEMP/bundle.json"
 
-          # Write bundle to file to avoid shell quoting issues
-          echo "$BUNDLE" > /tmp/bundle.json
-
-          BRANCH=$(jq -r '.branch' /tmp/bundle.json)
-          VERSION=$(jq -r '.version' /tmp/bundle.json)
-          NAME=$(jq -r '.name' /tmp/bundle.json)
+          BRANCH=$(jq -r '.branch' "$RUNNER_TEMP/bundle.json")
+          VERSION=$(jq -r '.version' "$RUNNER_TEMP/bundle.json")
+          NAME=$(jq -r '.name' "$RUNNER_TEMP/bundle.json")
           ORIGIN="${RM_ORIGIN:-prod}"
-          LOOKUP_KEY="${ORIGIN}:${BRANCH}-${VERSION}"
-
-          echo "origin=${ORIGIN}" >> "$GITHUB_OUTPUT"
-          echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
-          echo "lookup_key=${LOOKUP_KEY}" >> "$GITHUB_OUTPUT"
 
           echo "Bundle: ${NAME}"
-          echo "Lookup key: ${LOOKUP_KEY}"
+          echo "Bundle branch: ${BRANCH}, version: ${VERSION}"
           echo "Origin: ${ORIGIN}"
 
-      - name: Determine target branch
-        id: target
-        env:
-          ORIGIN: ${{ steps.inputs.outputs.origin }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          LOOKUP_KEY='${{ steps.inputs.outputs.lookup_key }}'
+          case "$ORIGIN" in
+            prod)    PREFIX="release-manager" ;;
+            staging) PREFIX="release-manager-staging" ;;
+            *)
+              echo "Bundle comes from '${ORIGIN}', only 'prod' and 'staging' are handled, skipping"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
 
-          # Gate: only bundles from the prod release manager update wire-builds
-          # (not enforced in dry run, since nothing is pushed)
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "Dry run: skipping origin check (origin '${ORIGIN}')"
-          elif [ "$ORIGIN" != "prod" ]; then
-            echo "Bundle comes from '${ORIGIN}', only 'prod' is allowed, skipping"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          # Branch and version end up in a git ref, so be strict about them.
+          for v in "$BRANCH" "$VERSION"; do
+            if ! [[ "$v" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || [[ "$v" == *..* ]]; then
+              echo "::error::Invalid bundle branch/version '${v}'"
+              exit 1
+            fi
+          done
 
-          MAPPING=$(echo '${{ env.BUNDLE_BRANCH_MAP }}' | jq -c --arg key "$LOOKUP_KEY" '.[$key] // empty')
-
-          if [ -z "$MAPPING" ]; then
-            echo "No bundle mapping found for key '${LOOKUP_KEY}', skipping"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+          TARGET_BRANCH="${PREFIX}/${BRANCH}-${VERSION}"
+          if [ "$BRANCH" = "gov" ]; then
+            REQUIRED_CHARTS="bund"
           else
-            TARGET_BRANCH=$(echo "$MAPPING" | jq -r '.branch')
-            REQUIRED_CHARTS=$(echo "$MAPPING" | jq -r '.required_charts')
-            echo "target_branch=${TARGET_BRANCH}" >> "$GITHUB_OUTPUT"
-            echo "required_charts=${REQUIRED_CHARTS}" >> "$GITHUB_OUTPUT"
-            echo "Mapped '${LOOKUP_KEY}' -> branch '${TARGET_BRANCH}', required charts '${REQUIRED_CHARTS}'"
+            REQUIRED_CHARTS="none"
           fi
+
+          {
+            echo "name=${NAME}"
+            echo "version=${VERSION}"
+            echo "target_branch=${TARGET_BRANCH}"
+            echo "required_charts=${REQUIRED_CHARTS}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Target branch: ${TARGET_BRANCH}, required charts: ${REQUIRED_CHARTS}"
 
       - name: Checkout scripts
-        if: steps.target.outputs.skip != 'true'
+        if: steps.inputs.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           path: scripts
 
-      - name: Checkout target branch
-        if: steps.target.outputs.skip != 'true'
+      - name: Checkout base branch
+        if: steps.inputs.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.target.outputs.target_branch }}
+          ref: ${{ env.BASE_BRANCH }}
           token: ${{ secrets.GITHUB_TOKEN }}
           path: target
 
-      - name: Generate build.json from bundle
-        if: steps.target.outputs.skip != 'true'
+      - name: Switch to target branch
+        if: steps.inputs.outputs.skip != 'true'
+        id: branch
+        working-directory: target
+        env:
+          TARGET_BRANCH: ${{ steps.inputs.outputs.target_branch }}
         run: |
-          EXTRA_ARGS=""
-          if [ -f target/extra_components.json ]; then
-            EXTRA_ARGS="target/extra_components.json"
+          if git ls-remote --exit-code --heads origin "refs/heads/${TARGET_BRANCH}" > /dev/null; then
+            git fetch --depth=1 origin "refs/heads/${TARGET_BRANCH}:refs/remotes/origin/${TARGET_BRANCH}"
+            git checkout -B "$TARGET_BRANCH" "origin/${TARGET_BRANCH}"
+            echo "Using existing branch '${TARGET_BRANCH}'"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+          else
+            git checkout -b "$TARGET_BRANCH" "origin/${BASE_BRANCH}"
+            echo "Branch '${TARGET_BRANCH}' does not exist yet, creating it from origin/${BASE_BRANCH}"
+            echo "created=true" >> "$GITHUB_OUTPUT"
           fi
-          ./scripts/bin/build-from-bundle /tmp/bundle.json target/build.json $EXTRA_ARGS --required-charts '${{ steps.target.outputs.required_charts }}'
+
+      - name: Generate build.json from bundle
+        if: steps.inputs.outputs.skip != 'true'
+        env:
+          REQUIRED_CHARTS: ${{ steps.inputs.outputs.required_charts }}
+        run: |
+          EXTRA_ARGS=()
+          if [ -f target/extra_components.json ]; then
+            EXTRA_ARGS=(target/extra_components.json)
+          fi
+          ./scripts/bin/build-from-bundle "$RUNNER_TEMP/bundle.json" target/build.json "${EXTRA_ARGS[@]}" --required-charts "$REQUIRED_CHARTS"
 
       - name: Commit and push
-        if: steps.target.outputs.skip != 'true' && inputs.dry_run != true
+        if: steps.inputs.outputs.skip != 'true' && inputs.dry_run != true
         working-directory: target
+        env:
+          TARGET_BRANCH: ${{ steps.inputs.outputs.target_branch }}
+          CREATED: ${{ steps.branch.outputs.created }}
+          BUNDLE_NAME: ${{ steps.inputs.outputs.name }}-${{ steps.inputs.outputs.version }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           if git diff --quiet build.json; then
             echo "No changes to build.json"
-            exit 0
+            # A new branch is still pushed, so every bundle has its branch.
+            if [ "$CREATED" != "true" ]; then
+              exit 0
+            fi
+          else
+            git add build.json
+            git commit -m "Update build from bundle '${BUNDLE_NAME}'"
           fi
 
-          BUNDLE_NAME='${{ steps.inputs.outputs.name }}-${{ steps.inputs.outputs.version }}'
-          git add build.json
-          git commit -m "Update build from bundle '${BUNDLE_NAME}'"
-          git push
+          git push origin "HEAD:refs/heads/${TARGET_BRANCH}"
