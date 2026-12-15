@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-181",
+  "version": "1.0.0-182",
   "helmCharts": {
     "account-pages": {
       "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
@@ -11,12 +11,12 @@
       }
     },
     "sftd": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-avs",
-      "version": "5.2.0",
+      "repo": "oci://quay.io/wire/charts/stable/sftd",
+      "version": "5.2.1",
       "meta": {
-        "appVersion": "5.2.0",
-        "commitURL": "https://github.com/wireapp/wire-avs-service/commit/1595016c7d7aa5fbbaa791f626c0a3fea7861b2b",
-        "commit": "1595016c7d7aa5fbbaa791f626c0a3fea7861b2b"
+        "appVersion": "5.2.1",
+        "commitURL": "https://github.com/wireapp/wire-avs-service/commit/73004ed9c586569e8bc85ef3ce00f8a0fe35d1f1",
+        "commit": "73004ed9c586569e8bc85ef3ce00f8a0fe35d1f1"
       }
     },
     "wire-server": {
