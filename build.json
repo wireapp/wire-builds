@@ -1,430 +1,74 @@
 {
-  "version": "1.0.0-zulu.6310",
+  "version": "2026.11.1",
   "helmCharts": {
-    "wire-server": {
-      "repo": "oci://quay.io/wire/charts/dev/wire-server",
-      "version": "5.40.0-20261215080954.g846e066",
+    "account-pages": {
+      "repo": "oci://quay.io/wire/charts/stable/account-pages",
+      "version": "2.11.4",
       "meta": {
-        "digest": "sha256:2aa0c3d960cdc834da5e04355af14733dd54ba2f84d066ba3f8ba17ee321d69a"
-      }
-    },
-    "webapp": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
-      "version": "0.8.0-pre.4376",
-      "meta": {
-        "appVersion": "dev-v0.34.10-a2fb550",
-        "commitURL": "https://github.com/wireapp/wire-webapp/commit/a2fb550e25685cc5e1ea52ab5b119874d473fae2",
-        "commit": "a2fb550e25685cc5e1ea52ab5b119874d473fae2"
-      }
-    },
-    "team-settings": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
-      "version": "4.24.4-alpha.6",
-      "meta": {
-        "appVersion": "4.24.4-alpha.6",
-        "commitURL": "https://github.com/wireapp/wire-team-settings/commit/5d202dc2abc5d98028027309e50661c7a359c7c8",
-        "commit": "5d202dc2abc5d98028027309e50661c7a359c7c8"
-      }
-    },
-    "sftd": {
-      "repo": "oci://quay.io/wire/charts/stable/sftd",
-      "version": "5.2.1",
-      "meta": {
-        "appVersion": "5.2.1",
-        "commitURL": "https://github.com/wireapp/wire-avs-service/commit/73004ed9c586569e8bc85ef3ce00f8a0fe35d1f1",
-        "commit": "73004ed9c586569e8bc85ef3ce00f8a0fe35d1f1"
-      }
-    },
-    "aws-ingress": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "backoffice": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "calling-test": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "cassandra-external": {
-      "repo": "oci://quay.io/wire/charts/dev/cassandra-external",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:9e9646542946a3da7d7c3203600269339f048fe9fa037d68407d9e2e7ecf6d5d"
+        "digest": "sha256:d1d94a026699e7ccbaa6ac88441676a25cf7a6daaa4b6765c792b5d00f42c295"
       }
     },
     "coturn": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts",
+      "repo": "oci://quay.io/wire/charts/stable/coturn",
       "version": "5.6.0",
       "meta": {
-        "appVersion": "5.6.0",
-        "commitURL": "https://github.com/wireapp/coturn/commit/a38e8cfac2ab77c3c38ccef8d2be3bc8b4a29027",
-        "commit": "a38e8cfac2ab77c3c38ccef8d2be3bc8b4a29027"
-      }
-    },
-    "databases-ephemeral": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "demo-smtp": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "elasticsearch-curator": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "elasticsearch-ephemeral": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
-      }
-    },
-    "elasticsearch-external": {
-      "repo": "oci://quay.io/wire/charts/dev/elasticsearch-external",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:94c56406c99fdb0bf4b77a1e36877a50e0ccb76952897accdcc0c617dc56bcae"
-      }
-    },
-    "fake-aws": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "fake-aws-s3": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
+        "digest": "sha256:10077dae33e48ee6fa6aaba2896420a2239a5127c7b2c77375540cb9e7c5a51e"
       }
     },
     "fake-aws-sqs": {
       "repo": "oci://quay.io/wire/charts/dev/fake-aws-sqs",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
+      "version": "5.39.1-beta.1",
       "meta": {
-        "digest": "sha256:1f4103fe74533dce99f55304331b0cee81819534c71d33dc48babebe57f103d2"
+        "digest": "sha256:2dfb2660c1752aaff318c31006a4bbf9741c89bb7d166ae3ea60127f77915f39"
       }
     },
-    "fluent-bit": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
+    "ldap-scim-bridge": {
+      "repo": "oci://quay.io/wire/charts/stable/ldap-scim-bridge",
+      "version": "7.0.0",
       "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "inbucket": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "4.43.4",
-      "meta": {
-        "commit": "f0a91f174db18f5850c4effbdf73000b426907fb",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/f0a91f174db18f5850c4effbdf73000b426907fb"
-      }
-    },
-    "ingress-nginx-controller": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.1-20261124154345.gf17a821",
-      "meta": {
-        "commit": "f17a821ce6e1f1babfbed5a7bd3d31af0b1f87cf",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/f17a821ce6e1f1babfbed5a7bd3d31af0b1f87cf"
-      }
-    },
-    "k8ssandra-test-cluster": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
-      }
-    },
-    "kibana": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.39.1-alpha.1",
-      "meta": {
-        "commit": "fb7abd1201499a9538e3583d78cdaeadc8568ded",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/fb7abd1201499a9538e3583d78cdaeadc8568ded"
-      }
-    },
-    "minio-external": {
-      "repo": "oci://quay.io/wire/charts/dev/minio-external",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:9e7215c23d71053b320caac9df2a7bfbb6520dd8bd6396aa3d4d05c4e5fba938"
-      }
-    },
-    "nginx-ingress-controller": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.18.12",
-      "meta": {
-        "commit": "19d3bbb5522f1ee571b22ea565749bd17a858f8a",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/19d3bbb5522f1ee571b22ea565749bd17a858f8a"
-      }
-    },
-    "nginx-ingress-services": {
-      "repo": "oci://quay.io/wire/charts/dev/nginx-ingress-services",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:ffef3a515d1945151f6daf4f4025e6429284ef168cd6a9bd02d867adc5f66250"
-      }
-    },
-    "postgresql": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "16.7.15-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "rabbitmq": {
-      "repo": "oci://quay.io/wire/charts/dev/rabbitmq",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:08cedeb122e735ee112d95b1390adfdffc988549c5a5ad1b27999e1e81886107"
-      }
-    },
-    "rabbitmq-external": {
-      "repo": "oci://quay.io/wire/charts/dev/rabbitmq-external",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:2cbaeee15a8e2cb89db330020f2460943e65af561eb2f67b3d1594cb890e44f9"
-      }
-    },
-    "reaper": {
-      "repo": "oci://quay.io/wire/charts/dev/reaper",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:34a326b597c672b5709795c3844e4edd8143b341039401e2d18852510752aaf5"
+        "digest": "sha256:bfdee809832d73aa56b655eb7ef1f01af023349ef97d8be820415a81a77d2119"
       }
     },
     "redis-ephemeral": {
       "repo": "oci://quay.io/wire/charts/dev/redis-ephemeral",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
+      "version": "5.39.1-beta.1",
       "meta": {
-        "digest": "sha256:0b5c5e673aea237551a9fa2597c9b556a7eeee8e8fecae72507c38d9df29865e"
+        "digest": "sha256:a71e1eea37589437e854b202fa4a941d973aea703b18e14ffb6428407a0d8c15"
       }
     },
-    "restund": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.29.5",
+    "sftd": {
+      "repo": "oci://quay.io/wire/charts/stable/sftd",
+      "version": "5.2.0",
       "meta": {
-        "commit": "bc5dbd53cb84708613af5adfc05421d196a7dd83",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/bc5dbd53cb84708613af5adfc05421d196a7dd83"
+        "digest": "sha256:0964e2e2c3213f54c9adbaf4730c5eca598313b03c2dd1cf6382a10a8c631782"
       }
     },
-    "account-pages": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-webapp",
-      "version": "2.11.4",
+    "team-settings": {
+      "repo": "oci://quay.io/wire/charts/stable/team-settings",
+      "version": "4.24.4",
       "meta": {
-        "appVersion": "2.11.4",
-        "commitURL": "https://github.com/wireapp/wire-account/commit/964d689a7c542f5828c0db212e0b85209be1bc8b",
-        "commit": "964d689a7c542f5828c0db212e0b85209be1bc8b"
+        "digest": "sha256:dad76c02f4d6c6c95371a8e25fb4e89807fc93f8ad53464a4763a2ff9fb7960d"
       }
     },
-    "ldap-scim-bridge": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "5.38.31",
+    "webapp": {
+      "repo": "oci://quay.io/wire/charts/stable/webapp",
+      "version": "0.8.0-pre.4045",
       "meta": {
-        "commit": "d0a5e5fb9bad2fa7a9df113b5fe3861fce1ca5dc",
-        "commitURL": "https://github.com/wireapp/wire-server/commit/d0a5e5fb9bad2fa7a9df113b5fe3861fce1ca5dc"
+        "digest": "sha256:a639df607af05bb59a0c639110174896e11f3e7f7de8dc2b7508daaeda60f3be"
       }
     },
-    "smallstep-accomp": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.19-20261112152058.gdd1bc91",
+    "wire-drive": {
+      "repo": "oci://quay.io/wire/charts/stable/wire-drive",
+      "version": "5.0.4",
       "meta": {
-        "commit": "dd1bc91c7c0e681cab9f8475a92b7529e9691812",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/dd1bc91c7c0e681cab9f8475a92b7529e9691812"
+        "digest": "sha256:1b528056e8d469a0278c443f5f9db92135322ec8a979b6c9559ce9f2def44d23"
       }
     },
-    "k8ssandra-operator": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "1.18.1-20261112123929.g32d0709",
+    "wire-server": {
+      "repo": "oci://quay.io/wire/charts/dev/wire-server",
+      "version": "5.39.1-beta.1",
       "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "openebs": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "3.10.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "keycloakx": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "2.3.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "step-certificates": {
-      "repo": "oci://quay.io/wire/charts/dev/step-certificates",
-      "version": "1.30.2-20261214105412.g01d5924",
-      "meta": {
-        "commit": "01d5924f085316cc950c0be2d37f3650953f4725",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/01d5924f085316cc950c0be2d37f3650953f4725"
-      }
-    },
-    "wire-server-enterprise": {
-      "repo": "oci://quay.io/wire/charts/dev/wire-server-enterprise",
-      "version": "5.40.0-20261215080954.g846e066",
-      "meta": {
-        "digest": "sha256:c4f2b09d0a4d308c6690151f19b75e8307ce58fddb32ab3f2cc8797214acd445"
-      }
-    },
-    "disallowed-clients": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "cert-manager": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "1.16.4-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "rust-sft": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-avs",
-      "version": "6.0.63",
-      "meta": {
-        "appVersion": "6.0.63",
-        "commitURL": "https://github.com/wireapp/wire-rust-sft/commit/be1d5af6560b12b39c549d501de15db22515f3af",
-        "commit": "be1d5af6560b12b39c549d501de15db22515f3af"
-      }
-    },
-    "smtp": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "1.0.5-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "wire-utility": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.3-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "migrate-features": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.1-20261116104407.gd6bfb43",
-      "meta": {
-        "commit": "d6bfb434cea2116e91881801e5b642630bfaa135",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/d6bfb434cea2116e91881801e5b642630bfaa135"
-      }
-    },
-    "postgresql-external": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.0.47-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "kube-prometheus-stack": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.6-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "loki-wrapper": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "otel-collector": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "elasticsearch-migrate": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "0.1.1-20261112123929.g32d0709",
-      "meta": {
-        "commit": "32d0709998b0a242146274a3cc3b83fb4c94b431",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/32d0709998b0a242146274a3cc3b83fb4c94b431"
-      }
-    },
-    "wire-ingress": {
-      "repo": "oci://quay.io/wire/charts/dev/wire-ingress",
-      "version": "5.40.0-20261211143906.g1ecd8bd",
-      "meta": {
-        "digest": "sha256:f07d4dd5005e181789ddc636db81f954d1c292b525b8407f251759e51f49d28c"
-      }
-    },
-    "cassandra-ephemeral": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
-      }
-    },
-    "fake-aws-ses": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
-      }
-    },
-    "fake-aws-sns": {
-      "repo": "https://s3-eu-west-1.amazonaws.com/public.wire.com/charts-develop",
-      "version": "6.0.0-alpha.1",
-      "meta": {
-        "commit": "e1f29bf6ba00f9ac8abb578a734376507cf33e87",
-        "commitURL": "https://github.com/wireapp/helm-charts/commit/e1f29bf6ba00f9ac8abb578a734376507cf33e87"
+        "digest": "sha256:6129b5a9f102f908aea53c8fa65cbd10dd663d5be333026c5227e9efb0bd14e0"
       }
     }
   }
