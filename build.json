@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0-zulu.6400",
+  "version": "1.0.0-zulu.6401",
   "helmCharts": {
     "wire-server": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server",
-      "version": "5.41.0-20261223093813.gac12227",
+      "version": "5.41.0-20261223154013.gf480d32",
       "meta": {
-        "digest": "sha256:66ac08daa73b4dd6790c962cd83e6d259ca02dec9733117fbe03f07c3fac7d9b"
+        "digest": "sha256:df15e7d857fdcc64acbc10944dd125befdb5ce1001233677e5e2ef5f8cd150c1"
       }
     },
     "webapp": {
@@ -302,9 +302,9 @@
     },
     "wire-server-enterprise": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server-enterprise",
-      "version": "5.41.0-20261223093813.gac12227",
+      "version": "5.41.0-20261223154013.gf480d32",
       "meta": {
-        "digest": "sha256:2596a16ba796a70abfa37cda03621af593e93f708a9ffc14ff9dfae5b753f034"
+        "digest": "sha256:54913b5b7d271d24e1069c78e132dcbd1e42aae8b8db717d865da63d187b0173"
       }
     },
     "disallowed-clients": {
