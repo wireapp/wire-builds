@@ -45,23 +45,23 @@
     },
     "nginx-ingress-services": {
       "repo": "oci://quay.io/wire/charts/dev/nginx-ingress-services",
-      "version": "5.32.33-20261222123252.gef0684f",
+      "version": "5.32.33-20261228124504.gb0ef56a",
       "meta": {
-        "digest": "sha256:fe408d0f861b33e4479abace9372ac0ae4d1caf4331bd3d6a0605e48515d6805"
+        "digest": "sha256:ed2fe0c6288d2c0cd254cd6fccf97ed889ef67623ddd2c14125b8d27627a4b61"
       }
     },
     "reaper": {
       "repo": "oci://quay.io/wire/charts/dev/reaper",
-      "version": "5.32.33-20261222123252.gef0684f",
+      "version": "5.32.33-20261228124504.gb0ef56a",
       "meta": {
-        "digest": "sha256:00ff50b16086cd1da7fdc62b2941be8d2628c2f86412c836fc450e692151b146"
+        "digest": "sha256:f0785f3a9cf637821a6df1d626a1e494a2fcd639d2b2c439ed851c71ff62ac65"
       }
     },
     "redis-ephemeral": {
       "repo": "oci://quay.io/wire/charts/dev/redis-ephemeral",
-      "version": "5.32.33-20261222123252.gef0684f",
+      "version": "5.32.33-20261228124504.gb0ef56a",
       "meta": {
-        "digest": "sha256:66a1e6694c28b9cffe5a38b0dbcdee09a1a01582f70a0c8b72006d944d26da2d"
+        "digest": "sha256:fce72a47c0530b7e878de4244ccfd344a08ded49954e611f0632ebbbe36cdd67"
       }
     },
     "sftd": {
@@ -101,33 +101,33 @@
     },
     "wire-ingress": {
       "repo": "oci://quay.io/wire/charts/dev/wire-ingress",
-      "version": "5.32.33-20261222123252.gef0684f",
+      "version": "5.32.33-20261228124504.gb0ef56a",
       "meta": {
-        "digest": "sha256:eac3f0154e59acb961b7706adcfdc8cdb81adb4a194c2f162b9f4438bda045b5"
+        "digest": "sha256:563c2f7f43b69227a4d9defae2bb840838c7364afa195b17269ab20181d56d61"
       }
     },
     "wire-server": {
       "repo": "oci://quay.io/wire/charts/dev/wire-server",
-      "version": "5.32.33-20261222123252.gef0684f",
+      "version": "5.32.33-20261228124504.gb0ef56a",
       "meta": {
-        "digest": "sha256:3bce1ba2ef90ab6563fa59097e4c02ccff73565fc04baa1e86d1c5f879f0109e"
+        "digest": "sha256:d7e7a013f2b7d8826c8377b5f463e6570e2aab8c41e858dad19d92e1c1785011"
       }
     },
     "cassandra-external": {
       "repo": "oci://quay.io/wire/charts/dev/cassandra-external",
-      "version": "5.32.33-20261222123252.gef0684f"
+      "version": "5.32.33-20261228124504.gb0ef56a"
     },
     "elasticsearch-external": {
       "repo": "oci://quay.io/wire/charts/dev/elasticsearch-external",
-      "version": "5.32.33-20261222123252.gef0684f"
+      "version": "5.32.33-20261228124504.gb0ef56a"
     },
     "minio-external": {
       "repo": "oci://quay.io/wire/charts/dev/minio-external",
-      "version": "5.32.33-20261222123252.gef0684f"
+      "version": "5.32.33-20261228124504.gb0ef56a"
     },
     "rabbitmq-external": {
       "repo": "oci://quay.io/wire/charts/dev/rabbitmq-external",
-      "version": "5.32.33-20261222123252.gef0684f"
+      "version": "5.32.33-20261228124504.gb0ef56a"
     }
   }
 }
