@@ -7,8 +7,9 @@ Reads a bundle JSON and generates a fresh build.json. Optionally merges
 in charts that are not managed by wire-release-manager: the EXTRA_CHARTS
 table in this script, plus an optional extra_components.json file.
 
-Components listed in the bundle's "exclude" list or missing a
-"repository" field are skipped. Charts that are companions of
+Components listed in the bundle's "exclude" list are skipped. Any other
+helm chart missing a "repository" field is an error, since it would
+silently be absent from build.json. Charts that are companions of
 wire-server are automatically derived from the wire-server version.
 Use --required-charts none to build only the included Helm charts from
 the bundle, without adding companion charts or extra components.
@@ -28,6 +29,9 @@ EXTRA_CHARTS = {}
 
 # Components in the bundle that are not helm charts and should be ignored
 BUNDLE_IGNORE_COMPONENTS = [
+    "android",
+    "ios",
+    "rm-actions",
     "zauth",
 ]
 
@@ -177,6 +181,7 @@ def main():
     charts = {}
     added = 0
     skipped = 0
+    missing_repository = []
 
     for name, comp in components.items():
         if name in ignores:
@@ -190,8 +195,7 @@ def main():
             continue
 
         if "repository" not in comp:
-            print(f"Skipping no repository: {name}")
-            skipped += 1
+            missing_repository.append(name)
             continue
 
         chart = {
@@ -207,6 +211,10 @@ def main():
 
         charts[name] = chart
         added += 1
+
+    if missing_repository:
+        print(f"Error: charts without repository: {', '.join(sorted(missing_repository))}")
+        sys.exit(1)
 
     # Derive wire-server companion charts
     if required_charts is not None and "wire-server" in components:
